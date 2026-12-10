@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matriz de riesgos laborales sanitarios</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f6;--sf:#fff;--ink:#14212b;--hh:#0d2b4a;--mut:#5e6e78;--ln:#dde5e1;--gt:#0f6b53;--mint:#e6f1ec;--hd:#0d2b4a;--c1:#2e8f72;--c2:#0d2b4a;--c3:#1d4e7e;--c4:#0f6b53;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1519;--sf:#101e24;--ink:#e6eeea;--hh:#e6eeea;--mut:#93a4a8;--ln:#1f3239;--gt:#5fc4a2;--mint:#12302a;--hd:#12394a;--c1:#4cb592;--c2:#6d9fd6;--c3:#5aa0d8;--c4:#3aa583}}
+:root[data-theme="dark"]{--bg:#0a1519;--sf:#101e24;--ink:#e6eeea;--hh:#e6eeea;--mut:#93a4a8;--ln:#1f3239;--gt:#5fc4a2;--mint:#12302a;--hd:#12394a;--c1:#4cb592;--c2:#6d9fd6;--c3:#5aa0d8;--c4:#3aa583}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:1.6rem 1rem;display:flex;justify-content:center}
+h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+.mx{width:min(1080px,100%)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.kick{font:600 .7rem Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gt)}
+h1{font:600 clamp(1.8rem,3.4vw,2.6rem)/1.08 "Cormorant Garamond",Georgia,serif;color:var(--hh);margin-top:.4rem}
+.sub{color:var(--mut);font-size:.9rem;margin-top:.5rem;max-width:42em}
+.seg{display:flex;border:1px solid var(--ln);background:var(--sf)}
+.seg button{background:none;border:0;padding:.55rem 1.1rem;font:500 .82rem Inter,sans-serif;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--hd);color:#fff}
+.bd{display:grid;grid-template-columns:265px 1fr;gap:1.2rem;margin-top:1.6rem;align-items:start}
+.cat{display:grid;grid-template-columns:2.7rem 1fr;gap:.85rem;align-items:center;text-align:left;width:100%;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--c);padding:.85rem 1rem;margin-bottom:.65rem;cursor:pointer;transition:background .25s,color .25s}
+.cat:hover{background:var(--mint)}
+.cat .ic{width:2.7rem;height:2.7rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.ic svg{width:1.5rem;height:1.5rem;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cat b{display:block;font:600 1.18rem/1.15 "Cormorant Garamond",Georgia,serif}
+.cat small{font-size:.72rem;color:var(--mut)}
+.cat[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.cat[aria-pressed="true"] .ic{background:rgba(255,255,255,.2);color:#fff}
+.cat[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
+.flow{position:relative;display:grid;grid-template-columns:1fr 100px 1fr;align-items:center;background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c);padding:1.4rem}
+.col h2{font:700 .7rem Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--c);margin-bottom:.9rem}
+.f{grid-column:1}.m{grid-column:3}
+.it{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--ln);border-left:3px solid var(--c);padding:.8rem 1rem;margin-bottom:.65rem;font-size:.9rem;line-height:1.45;cursor:pointer;transition:opacity .3s,background .3s,color .3s,box-shadow .3s;animation:fd .5s ease both}
+.it:last-child{margin-bottom:0}
+.it i{font:600 .68rem Inter,sans-serif;font-style:normal;color:var(--c);display:block;letter-spacing:.14em;margin-bottom:.15rem}
+.it.on{background:var(--c);color:#fff;border-color:var(--c)}
+.it.on i{color:rgba(255,255,255,.75)}
+.it.lk{background:color-mix(in srgb,var(--c) 13%,var(--sf));box-shadow:0 0 0 1.5px var(--c)}
+.it.dim{opacity:.35}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lp{fill:none;stroke:var(--c);stroke-width:2;opacity:.3;transition:opacity .3s,stroke-width .3s}
+.lp.on{opacity:1;stroke-width:3}.lp.off{opacity:.06}
+.cap{font-size:.74rem;color:var(--mut);margin-top:.9rem}
+.tv{display:none;margin-top:1.6rem;overflow-x:auto}
+.tv table{width:100%;border-collapse:collapse;background:var(--sf);font-size:.88rem}
+.tv th{background:var(--hd);color:#fff;text-align:left;padding:.8rem 1rem;font:600 .74rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.tv td{padding:1rem;vertical-align:top;border-bottom:1px solid var(--ln)}
+.tv td:first-child{border-left:4px solid var(--c);width:24%}
+.tv td:first-child b{display:flex;align-items:center;gap:.6rem;font:600 1.12rem/1.2 "Cormorant Garamond",Georgia,serif;color:var(--c)}
+.tv td:first-child .ic{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent)}
+.tv li{position:relative;padding-left:.95rem;margin-bottom:.35rem;line-height:1.45}
+.tv li::before{content:"";position:absolute;left:0;top:.55em;width:.34rem;height:.34rem;background:var(--c)}
+.tv.show{display:block}
+@media(max-width:800px){
+.bd{grid-template-columns:1fr}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.cat{margin:0;grid-template-columns:1fr;gap:.4rem;padding:.8rem}.cat .ic{display:none}
+.flow{grid-template-columns:1fr;gap:1.4rem;align-items:start}.f,.m{grid-column:1}#ln{display:none}
+.tv table,.tv tbody,.tv tr,.tv td{display:block}.tv thead{display:none}.tv tr{margin-bottom:1rem;border:1px solid var(--ln)}.tv td:first-child{width:auto}
+}
+@media(prefers-reduced-motion:reduce){.it{animation:none}}
+</style>
+</head>
+<body>
+<div class="mx">
+<div class="top">
+<div><p class="kick">Grupo Origen · Salud laboral</p><h1>Matriz de riesgos laborales sanitarios</h1>
+<p class="sub" id="sb"></p></div>
+<div class="seg"><button id="v1" aria-pressed="true">Explorar</button><button id="v2" aria-pressed="false">Matriz completa</button></div>
+</div>
+
+<div id="xv" class="bd">
+<div class="cats" id="cats"></div>
+<div>
+<div class="flow" id="flow">
+<div class="col f"><h2>Factores de exposición</h2><div id="fa"></div></div>
+<div class="col m"><h2>Medidas preventivas y EPIs</h2><div id="me"></div></div>
+<svg id="ln" aria-hidden="true"></svg>
+</div>
+<p class="cap">Las conexiones entre factores y medidas son orientativas.</p>
+</div>
+</div>
+
+<div class="tv" id="tv"></div>
+</div>
+
+<script>
+const IC={
+bio:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>',
+rad:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 10.4 8.3 4.2a8.4 8.4 0 0 1 7.4 0Z"/><path d="M12 10.4 8.3 4.2a8.4 8.4 0 0 1 7.4 0Z" transform="rotate(120 12 12)"/><path d="M12 10.4 8.3 4.2a8.4 8.4 0 0 1 7.4 0Z" transform="rotate(240 12 12)"/></svg>',
+qui:'<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3M7.6 15h8.8"/></svg>',
+erg:'<svg viewBox="0 0 24 24"><circle cx="7" cy="5" r="2"/><path d="M7 8l5 5 5-2M12 13l-3 8M12 13l5 8"/></svg>'};
+const D=[
+{n:'Biológico',ic:'bio',
+f:['Zoonosis (Rabia, Leishmaniosis)','Mordeduras, arañazos y fluidos','Inoculaciones por pinchazos con agujas'],
+m:['Vacunación obligatoria','EPIs: guantes de nitrilo, mascarillas FFP2, pantallas faciales y pijamas de clínica','Contenedores rígidos homologados para agujas y bisturís en cada box'],
+l:[[0,1],[1],[2]]},
+{n:'Radiaciones ionizantes',ic:'rad',
+f:['Exposición a radiación ionizante dispersa en pruebas de Rayos X'],
+m:['Delimitación de “zona controlada” plomada','Delantales plomados, protectores de tiroides, gónadas y guantes','Dosímetros personales de solapa','Revisiones periódicas de equipos en Sanidad'],
+l:[[0,1,2,3]]},
+{n:'Químico y gases anestésicos',ic:'qui',
+f:['Inhalación de gases anestésicos residuales','Exposición a desinfectantes de alto nivel'],
+m:['Sistemas de extracción activa/barrido de gases en circuitos de anestesia','Filtros de carbón activo y revisión de fugas','Mascarillas específicas para vapores orgánicos','Guantes de nitrilo de alto grosor'],
+l:[[0,1],[2,3]]},
+{n:'Ergonomía y carga física',ic:'erg',
+f:['Levantamiento de perros grandes','Posturas forzadas en cirugías'],
+m:['Mesas de exploración/quirófano eléctricas e hidráulicas regulables en altura','Manipulación compartida entre dos personas','Camillas elevadoras','Calzado ergonómico antideslizante'],
+l:[[1,2],[0,3]]}];
+const $=s=>document.querySelector(s),flow=$('#flow'),svg=$('#ln'),fa=$('#fa'),me=$('#me');
+let ci=0,sel=null,pv=null,fE=[],mE=[];
+const nF=D.reduce((a,d)=>a+d.f.length,0),nM=D.reduce((a,d)=>a+d.m.length,0);
+$('#sb').textContent=`${D.length} categorías de riesgo · ${nF} factores de exposición · ${nM} medidas preventivas. Elige una categoría y pulsa un factor o una medida para ver cómo se conectan.`;
+$('#cats').innerHTML=D.map((d,i)=>`<button class="cat" style="--c:var(--c${i+1})" data-i="${i}" aria-pressed="${i===0}"><span class="ic">${IC[d.ic]}</span><span><b>${i+1}. ${d.n}</b><small>${d.f.length} ${d.f.length>1?'factores':'factor'} · ${d.m.length} medidas</small></span></button>`).join('');
+$('#tv').innerHTML=`<table><thead><tr><th>Categoría de riesgo</th><th>Factores de exposición</th><th>Medidas preventivas y EPIs</th></tr></thead><tbody>${D.map((d,i)=>`<tr style="--c:var(--c${i+1})"><td><b><span class="ic">${IC[d.ic]}</span>${i+1}. ${d.n}</b></td><td><ul>${d.f.map(x=>`<li>${x}</li>`).join('')}</ul></td><td><ul>${d.m.map(x=>`<li>${x}</li>`).join('')}</ul></td></tr>`).join('')}</tbody></table>`;
+
+function render(){
+const d=D[ci];flow.style.setProperty('--c',`var(--c${ci+1})`);
+fa.innerHTML=d.f.map((t,i)=>`<button class="it" data-k="f" data-i="${i}" style="animation-delay:${i*.06}s"><i>FACTOR ${i+1}</i>${t}</button>`).join('');
+me.innerHTML=d.m.map((t,i)=>`<button class="it" data-k="m" data-i="${i}" style="animation-delay:${i*.06}s"><i>MEDIDA ${i+1}</i>${t}</button>`).join('');
+fE=[...fa.children];mE=[...me.children];
+[...fE,...mE].forEach(el=>{el.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches){pv={k:el.dataset.k,i:+el.dataset.i};paint()}};el.onmouseleave=()=>{pv=null;paint()}});
+requestAnimationFrame(()=>requestAnimationFrame(draw));
+}
+function draw(){
+svg.innerHTML='';if(innerWidth<=800)return;
+const fr=flow.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${fr.width} ${fr.height}`);
+let h='';
+D[ci].l.forEach((ms,fi)=>{const a=fE[fi].getBoundingClientRect();ms.forEach(mi=>{const b=mE[mi].getBoundingClientRect();
+const x1=a.right-fr.left,y1=a.top+a.height/2-fr.top,x2=b.left-fr.left,y2=b.top+b.height/2-fr.top,dx=(x2-x1)/2;
+h+=`<path class="lp" data-f="${fi}" data-m="${mi}" d="M${x1},${y1}C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}"/>`})});
+svg.innerHTML=h;paint();
+}
+function paint(){
+const a=pv||sel,L=D[ci].l;
+const lf=new Set(),lm=new Set();
+if(a){L.forEach((ms,fi)=>ms.forEach(mi=>{if(a.k==='f'&&a.i===fi){lm.add(mi)}if(a.k==='m'&&a.i===mi){lf.add(fi)}}))}
+const cls=(k,i,el)=>{const on=a&&a.k===k&&a.i===i,lk=a&&((k==='f'&&lf.has(i))||(k==='m'&&lm.has(i)));
+el.className='it'+(on?' on':lk?' lk':a?' dim':'')};
+fE.forEach((el,i)=>cls('f',i,el));mE.forEach((el,i)=>cls('m',i,el));
+svg.querySelectorAll('.lp').forEach(p=>{const f=+p.dataset.f,m=+p.dataset.m;
+const on=a&&((a.k==='f'&&a.i===f)||(a.k==='m'&&a.i===m));p.setAttribute('class','lp'+(on?' on':a?' off':''))});
+}
+flow.addEventListener('click',e=>{const el=e.target.closest('.it');if(!el)return;
+const n={k:el.dataset.k,i:+el.dataset.i};sel=sel&&sel.k===n.k&&sel.i===n.i?null:n;paint()});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;
+ci=+b.dataset.i;sel=null;pv=null;document.querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+function view(t){$('#xv').style.display=t?'none':'';$('#tv').classList.toggle('show',t);
+$('#v1').setAttribute('aria-pressed',!t);$('#v2').setAttribute('aria-pressed',t);if(!t)draw()}
+$('#v1').onclick=()=>view(false);$('#v2').onclick=()=>view(true);
+addEventListener('resize',draw);
+render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

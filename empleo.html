@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empleo · Grupo Origen</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f6;--sf:#fff;--ink:#14212b;--hh:#0d2b4a;--mut:#5e6e78;--ln:#dde5e1;--gr:#0f6b53;--gr2:#2e8f72;--gt:#0f6b53;--mint:#e6f1ec;--cb:#e4edf6;--ct:#1d4e7e;--bl:#0d2b4a;--bl2:#1d4e7e;--sage:#9bcdb8;--hd:rgba(246,248,246,.88);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1519;--sf:#101e24;--ink:#e6eeea;--hh:#e6eeea;--mut:#93a4a8;--ln:#1f3239;--gt:#5fc4a2;--mint:#12302a;--cb:#132b42;--ct:#8fbbe6;--hd:rgba(10,21,25,.88)}}
+:root[data-theme="dark"]{--bg:#0a1519;--sf:#101e24;--ink:#e6eeea;--hh:#e6eeea;--mut:#93a4a8;--ln:#1f3239;--gt:#5fc4a2;--mint:#12302a;--cb:#132b42;--ct:#8fbbe6;--hd:rgba(10,21,25,.88)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);backdrop-filter:blur(12px);z-index:30}
+h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,.ti,.no,.vg b,.pq{font-family:"Cormorant Garamond",Georgia,serif}
+.w{width:min(1120px,100% - 2.5rem);margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hd);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;gap:2rem;height:68px}
+.lg{display:flex;align-items:center;gap:.7rem;font:700 1.35rem "Cormorant Garamond",Georgia,serif;color:var(--hh);text-decoration:none}
+.mk{width:36px;height:36px;display:block}
+.lg small{font:600 .62rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gt);border-left:1px solid var(--ln);padding-left:.7rem}
+nav{display:flex;gap:1.6rem;margin-left:auto;font-size:.88rem}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--gt)}
+.btn{background:var(--gr);color:#fff;border:1px solid var(--gr);padding:.75rem 1.4rem;font:600 .85rem Inter,sans-serif;letter-spacing:.04em;cursor:pointer;border-radius:2px;transition:.2s}
+.btn:hover{background:var(--gr2);border-color:var(--gr2)}
+.btn.o{background:none;color:var(--gt)}.btn.o:hover{background:var(--mint)}
+.kick{font:600 .72rem Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gt)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv{animation:up .8s ease both}
+@media(prefers-reduced-motion:reduce){.rv{animation:none}html{scroll-behavior:auto}}
+.hero{background:linear-gradient(120deg,var(--bl),#0e4659 58%,var(--gr));color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(155,205,184,.09) 38px 39px)}
+.hero .w{position:relative;padding:5.5rem 0}
+.hero .kick{color:var(--sage)}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4.1rem);line-height:1.05;font-weight:600;margin:1rem 0 1.2rem;max-width:15em}
+.lead{max-width:40em;color:#cfe0e0;font-size:1.05rem}
+.hero .btn{margin-top:2rem;background:#fff;color:var(--bl);border-color:#fff}
+.hero .btn:hover{background:var(--sage);border-color:var(--sage)}
+.sec{padding:4.5rem 0}
+.hd2{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem;margin-bottom:2rem}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;font-weight:600;color:var(--hh);margin-top:.5rem}
+.fl{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.fl button{background:none;border:1px solid var(--ln);color:var(--mut);padding:.45rem 1.1rem;border-radius:99px;font:500 .85rem Inter,sans-serif;cursor:pointer}
+.fl button[aria-pressed="true"]{background:var(--gr);border-color:var(--gr);color:#fff}
+.fl span{font-size:.82rem;color:var(--mut);margin-left:.6rem}
+.jb{display:grid;grid-template-columns:3.2rem 1fr auto;gap:1.2rem;align-items:center;width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-left:3px solid transparent;padding:1.5rem 1.6rem;margin-bottom:.9rem;cursor:pointer;font:inherit;color:inherit;transition:.25s}
+.jb:hover,.jb:focus-visible{border-left-color:var(--gr2);transform:translateX(4px);box-shadow:0 10px 30px rgba(13,43,74,.1);outline:0}
+.jb span{display:block}
+.no{font-size:1.8rem;font-weight:600;color:var(--gr2)}
+.ti{font-size:1.55rem;font-weight:600;color:var(--hh);line-height:1.15}
+.sm{color:var(--mut);font-size:.92rem;margin:.35rem 0 .8rem}
+.tg{display:flex;flex-wrap:wrap;gap:.4rem}
+.tg .p{display:inline-block;font-size:.72rem;font-weight:600;padding:.2rem .65rem;border:1px solid var(--ln);color:var(--mut);border-radius:99px}
+.p.m{background:var(--mint);color:var(--gt);border-color:transparent!important}
+.p.c{background:var(--cb);color:var(--ct);border-color:transparent!important}
+.ar{font-size:.82rem;font-weight:600;color:var(--gt);white-space:nowrap}
+.vg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.vg div{background:var(--sf);padding:1.8rem 1.5rem}
+.vg b{display:block;font-size:2rem;color:var(--gr2);line-height:1;margin-bottom:.8rem}
+.vg h3{font-size:.95rem;color:var(--hh);margin-bottom:.4rem}
+.vg p{font-size:.88rem;color:var(--mut);line-height:1.5}
+.ab{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.ab p.t{color:var(--mut);margin-top:1.2rem;max-width:34em}
+.pq{background:linear-gradient(150deg,var(--bl),#0e4659 70%,var(--gr));color:#fff;padding:2.8rem;font-size:clamp(1.5rem,2.6vw,2.1rem);font-style:italic;line-height:1.25;border-left:4px solid var(--sage)}
+.cta{background:var(--mint);text-align:center;padding:4rem 0}
+.cta p{color:var(--mut);margin:.8rem auto 1.6rem;max-width:32em}
+footer{padding:2rem 0;font-size:.8rem;color:var(--mut);border-top:1px solid var(--ln)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(640px,100%);background:var(--sf);color:var(--ink);box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(8,20,30,.55)}
+.dp{padding:calc(1.6rem + env(safe-area-inset-top,0px)) 1.8rem 0}
+.dp h2{font-size:2.2rem;margin:.6rem 0 1rem}
+.dp h4{font:700 .72rem Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gt);margin:1.8rem 0 .5rem}
+.dp li{padding:.5rem 0 .5rem 1.2rem;position:relative;border-bottom:1px solid var(--ln);font-size:.94rem;line-height:1.5}
+.dp li::before{content:"";position:absolute;left:0;top:1.1rem;width:6px;height:6px;border-radius:50%;background:var(--gr2)}
+.dp>p{color:var(--mut);font-size:.94rem}
+.bn{background:var(--mint);border-left:3px solid var(--gr2);padding:.1rem 1.2rem 1rem;margin-top:1.8rem}.bn h4{margin-top:1rem}.bn p{color:var(--mut);font-size:.94rem}.bn li{border-color:rgba(46,143,114,.3)}
+.tg .p.b{background:transparent;color:var(--gt);border-color:var(--gr2)}
+.x{float:right;background:none;border:1px solid var(--ln);width:36px;height:36px;border-radius:50%;font-size:1.2rem;color:var(--mut);cursor:pointer}
+.bar{position:sticky;bottom:0;margin:2rem -1.8rem 0;padding:1rem 1.8rem calc(1rem + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--ln);display:flex;gap:.8rem}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--mut);margin-top:1rem}
+input,textarea{display:block;width:100%;margin-top:.35rem;padding:.7rem .8rem;font:400 .95rem Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:2px}
+input:focus,textarea:focus{outline:2px solid var(--gr2);outline-offset:-1px}
+.dm{font-size:.78rem!important;margin:1rem 0 1.4rem}
+@media(max-width:760px){nav a{display:none}.vg{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr;gap:2rem}.jb{grid-template-columns:2.4rem 1fr}.ar{display:none}.hero .w{padding:3.5rem 0}.sec{padding:3rem 0}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="lg" href="index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/isotipo-oscuro.png"><img class="mk" src="assets/isotipo.png" alt="" width="36" height="36"></picture>Grupo Origen<small>Empleo</small></a>
+<nav><a href="#ofertas">Ofertas</a><a href="#valores">Por qué Grupo Origen</a><a href="#sobre">Quiénes somos</a></nav>
+<button class="btn o" data-sp>Candidatura espontánea</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+<p class="kick rv">Carreras en Grupo Origen</p>
+<h1 class="rv" style="animation-delay:.1s">Una carrera con rigor, propósito y desconexión real</h1>
+<p class="lead rv" style="animation-delay:.2s">Somos un holding especializado en la adquisición y modernización de clínicas veterinarias de barrio, centralizando su gestión para devolver la calidad de vida a los profesionales del sector.</p>
+<a href="#ofertas"><button class="btn rv" style="animation-delay:.3s">Ver ofertas abiertas</button></a>
+</div></section>
+
+<section class="sec" id="ofertas"><div class="w">
+<div class="hd2"><div><p class="kick">Ofertas</p><h2>Posiciones abiertas</h2></div>
+<div class="fl"><button data-f="all" aria-pressed="true">Todas</button><button data-f="m" aria-pressed="false">Matriz</button><button data-f="c" aria-pressed="false">Clínica</button><span id="cn"></span></div></div>
+<div id="lst"></div>
+</div></section>
+
+<section class="sec" id="valores" style="padding-top:0"><div class="w">
+<div class="hd2"><div><p class="kick">Por qué Grupo Origen</p><h2>Lo que ofrecemos</h2></div></div>
+<div class="vg">
+<div><b>01</b><h3>Contrato indefinido</h3><p>Jornada completa en todas nuestras posiciones.</p></div>
+<div><b>02</b><h3>Equilibrio real</h3><p>Híbrido 3 + 2 y jornada continuada los viernes en la Matriz.</p></div>
+<div><b>03</b><h3>Bonus con propósito</h3><p>Bonus anual ligado a la integración de clínicas y a la calidad asistencial.</p></div>
+<div><b>04</b><h3>Desconexión digital real</h3><p>Un ambiente centrado en la eficiencia y el desarrollo profesional.</p></div>
+</div></div></section>
+
+<section class="sec" id="sobre" style="padding-top:0"><div class="w ab">
+<div><p class="kick">Quiénes somos</p><h2>La veterinaria de barrio, con respaldo profesional</h2>
+<p class="t">Centralizamos tecnología, compras, administración y gestión financiera para que los equipos veterinarios puedan centrarse en lo que de verdad importa: la salud animal y el vínculo con el cliente.</p></div>
+<div class="pq">“Disciplina de capital institucional, cara de veterinario de barrio.”</div>
+</div></section>
+
+<section class="cta"><div class="w">
+<h2>¿No encuentras tu posición?</h2>
+<p>Cuéntanos quién eres y qué sabes hacer. Tendremos en cuenta tu perfil para próximas incorporaciones.</p>
+<button class="btn" data-sp>Enviar candidatura espontánea</button>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Grupo Origen S.L.</span><span>Madrid, España · Proyecto académico: ofertas ficticias con fines educativos</span></div></footer>
+
+<dialog id="dr"><div id="dc"></div></dialog>
+
+<script>
+const ABOUT='Somos un holding especializado en la adquisición y modernización de clínicas veterinarias de barrio, centralizando su gestión para devolver la calidad de vida a los profesionales del sector.';
+const MB=['Contrato indefinido a jornada completa','Modalidad híbrida (3 días presenciales / 2 días de teletrabajo) y jornada continuada los viernes','Salario competitivo según valía + bonus anual ligado al plan de integración de clínicas','Ambiente enfocado en la eficiencia, el desarrollo profesional y la desconexión digital real'];
+const CB=['Contrato indefinido a jornada completa','Sin carga administrativa: la facturación, las compras y la gestión de proveedores las centraliza la Matriz, para que te dediques a lo que te apasiona, la clínica','Salario competitivo según valía + bonus anual ligado a los objetivos de calidad asistencial y de integración de la clínica','Trayectoria clara hacia la Dirección Técnica, con asunción progresiva de la representación sanitaria ante el COLVET','Ambiente enfocado en el desarrollo profesional, el trabajo en equipo y la desconexión digital real'];
+const J=[
+{t:'Analista de Operaciones / M&A',w:'m',e:'1–3 años en M&A',s:'Due diligence, valoración de clínicas y operaciones de adquisición junto al CEO.',
+f:['Apoyo directo al CEO y al Responsable de Back Office en la due diligence financiera y la valoración de clínicas','Redacción de documentos de adquisición y LOIs','Supervisión de la integración contable y de la facturación','Gestión de compras con proveedores','Despliegue del ERP/CRM en las clínicas recién adquiridas'],
+r:['Grado en ADE, Finanzas o Economía','Entre 1 y 3 años de experiencia en M&A','Altas competencias digitales']},
+{t:'Responsable de Back Office',w:'m',e:'Mín. 5 años',s:'Back-office contable-fiscal, compras centralizadas e IT del grupo.',
+f:['Coordinación del back-office contable-fiscal (contabilidad, facturación y liquidación de impuestos)','Relación con proveedores farmacológicos','Gestión de licencias y compras centralizadas','Despliegue del software/IT en cada SPV y en la Matriz'],
+r:['Grado en ADE, Finanzas o Economía','Mínimo 5 años de experiencia en gestión de PYMES, administración o auditoría','Altas competencias digitales']},
+{t:'Coordinador/a de RRHH y Salud Laboral',w:'m',e:'3–5 años en RRHH',s:'Selección de personal y salud laboral en la Matriz y en las SPV.',
+f:['Gestión de los procesos de contratación y selección de personal','Seguimiento de la correcta aplicación del plan de Recursos Humanos y de salud laboral en la Matriz y en las distintas SPV'],
+r:['Grado en ADE, Derecho o Relaciones Laborales','Entre 3 y 5 años de experiencia en departamentos de Recursos Humanos','Altas competencias digitales']},
+{t:'Veterinario/a Generalista – Candidato/a a Director/a Técnico/a',w:'c',e:'2–3 años asistenciales',s:'Sin carga administrativa, guardias menos penosas y conciliación real, con trayectoria hacia la Dirección Técnica.',
+f:['Atención médica preventiva, medicina interna y cirugía menor de pequeños animales','Asunción progresiva de la representación sanitaria de la clínica ante el COLVET'],
+r:['Grado en Veterinaria','Colegiación activa en el COLVET','Mínimo 2–3 años de experiencia asistencial previa en animales de compañía'],
+bt:'Bienestar y conciliación',bp:'El desgaste emocional es uno de los grandes retos de la profesión: 7 de cada 10 veterinarios conviven con burnout. En Grupo Origen lo abordamos desde la organización del trabajo, no con promesas.',
+b:['Guardias menos penosas, con turnos reestructurados','Flexibilidad horaria y medidas reales de conciliación familiar','Formación continua en habilidades emocionales y comunicación clínica','Equidad salarial alineada con el III Convenio Colectivo Veterinario','Equipo y marca de la clínica intactos: sigues trabajando con los tuyos']}];
+const L=document.getElementById('lst'),D=document.getElementById('dr'),C=document.getElementById('dc');
+const lab=j=>j.w==='m'?'Matriz':'Clínica',ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+let flt='all';
+function list(){
+const a=J.map((j,i)=>[j,i]).filter(x=>flt==='all'||x[0].w===flt);
+L.innerHTML=a.map(([j,i],k)=>`<button class="jb rv" style="animation-delay:${k*.08}s" data-i="${i}"><span class="no">0${i+1}</span><span><span class="ti">${j.t}</span><span class="sm">${j.s}</span><span class="tg"><span class="p ${j.w}">${lab(j)}</span><span class="p">${j.e}</span><span class="p">Indefinido · Completa</span>${j.b?'<span class="p b">Conciliación</span>':''}</span></span><span class="ar">Ver oferta →</span></button>`).join('');
+document.getElementById('cn').textContent=a.length+(a.length===1?' posición':' posiciones');
+}
+document.querySelectorAll('.fl button').forEach(b=>b.onclick=()=>{flt=b.dataset.f;document.querySelectorAll('.fl button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+function open_(){document.documentElement.style.overflow='hidden';if(!D.open)D.showModal();D.scrollTop=0}
+function show(i){const j=J[i];
+C.innerHTML=`<div class="dp"><button class="x" data-x aria-label="Cerrar">×</button><p class="kick">Oferta 0${i+1} · ${lab(j)}</p><h2>${j.t}</h2><div class="tg"><span class="p ${j.w}">${lab(j)}</span><span class="p">${j.e}</span><span class="p">Indefinido · Completa</span></div>
+<h4>${j.w==='m'?'Sobre Grupo Origen':'Sobre el Centro'}</h4><p>${j.w==='m'?ABOUT:'Clínica de proximidad integrada en el clúster de Grupo Origen en la Comunidad de Madrid.'}</p>
+<h4>¿Qué ofrecemos en ${j.w==='m'?'la Matriz':'la clínica'}?</h4>${ul(j.w==='m'?MB:CB)}
+${j.b?`<div class="bn"><h4>${j.bt}</h4><p>${j.bp}</p>${ul(j.b)}</div>`:''}<h4>Funciones</h4>${ul(j.f)}<h4>Requisitos</h4>${ul(j.r)}
+<div class="bar"><button class="btn" data-a="${i}">Aplicar a esta oferta</button><button class="btn o" data-x>Cerrar</button></div></div>`;open_()}
+function form(i){
+C.innerHTML=`<div class="dp"><button class="x" data-x aria-label="Cerrar">×</button><p class="kick">${i>=0?'Oferta 0'+(i+1):'Sin oferta concreta'}</p><h2>${i>=0?J[i].t:'Candidatura espontánea'}</h2>
+<form id="fm"><label>Nombre completo<input name="n" required autocomplete="name"></label><label>Correo electrónico<input name="e" type="email" required autocomplete="email"></label><label>LinkedIn o enlace a tu CV<input name="l"></label><label>Cuéntanos por qué quieres unirte<textarea name="m" rows="4"></textarea></label>
+<div class="bar"><button class="btn">Enviar candidatura</button>${i>=0?`<button type="button" class="btn o" data-b="${i}">Volver a la oferta</button>`:'<button type="button" class="btn o" data-x>Cancelar</button>'}</div></form></div>`;open_()}
+L.onclick=e=>{const b=e.target.closest('.jb');if(b)show(+b.dataset.i)};
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>form(-1));
+C.onclick=e=>{const t=e.target;
+if(t.closest('[data-x]'))D.close();
+const a=t.closest('[data-a]');if(a)form(+a.dataset.a);
+const b=t.closest('[data-b]');if(b)show(+b.dataset.b)};
+C.onsubmit=e=>{e.preventDefault();const n=new FormData(e.target).get('n');
+C.innerHTML='<div class="dp"><button class="x" data-x aria-label="Cerrar">×</button><p class="kick">Candidatura recibida</p><h2>Gracias, <span id="nm"></span></h2><p>Hemos registrado tu interés en formar parte de Grupo Origen. Revisaremos tu perfil con atención.</p><p class="dm">Versión de demostración: este formulario no envía datos.</p><button class="btn o" data-x>Cerrar</button></div>';
+document.getElementById('nm').textContent=n};
+D.addEventListener('click',e=>{if(e.target===D)D.close()});
+D.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+list();
+</script>
+</body>
+</html>

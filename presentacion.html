@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupo Origen — Investor Presentation</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8ebf0;--nv:#5a6678;--navy:#0a1f3c;--navy2:#1b4478;--gold:#b8975a;--gold2:#e0c791;--ivory:#f7f4ee;--ink:#1a2433;--mut:#6b7788;--line:#dcd6c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#040b16;--nv:#8fa0bb}}
+:root[data-theme="dark"]{--bg:#040b16;--nv:#8fa0bb}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+.ser{font-family:"Cormorant Garamond",Georgia,serif}
+.stage{position:relative;width:min(100vw,calc((100dvh - 64px) * 1.7778));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;box-shadow:0 1.5cqw 5cqw rgba(0,0,0,.35)}
+#pg{position:absolute;top:0;left:0;height:.3cqw;background:var(--gold);z-index:5;transition:width .5s}
+.s{position:absolute;inset:0;padding:3.6cqw 5cqw 4.4cqw;display:flex;flex-direction:column;background:var(--ivory);opacity:0;visibility:hidden;transition:opacity .5s}
+.s.on{opacity:1;visibility:visible}
+.d{background:var(--navy);color:#fff}
+.kick{font-size:.8cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.7cqw;line-height:1.1;font-weight:600;color:var(--navy);margin:.5cqw 0 1.5cqw;padding-bottom:1cqw;border-bottom:1px solid var(--gold)}
+.d h2{color:#fff}
+.body{flex:1;display:grid;gap:1.4cqw;min-height:0}
+footer{position:absolute;left:5cqw;right:5cqw;bottom:1.3cqw;display:flex;justify-content:space-between;font-size:.68cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-top:1px solid var(--line);padding-top:.6cqw}
+footer b{color:var(--gold)}
+.d footer{color:#8fa0bb;border-color:#243a5e}
+@keyframes up{from{opacity:0;transform:translateY(1.2cqw)}to{opacity:1;transform:none}}
+.on .rv{animation:up .7s ease both}
+.rv:nth-child(2){animation-delay:.12s}.rv:nth-child(3){animation-delay:.24s}.rv:nth-child(4){animation-delay:.36s}.rv:nth-child(5){animation-delay:.48s}.rv:nth-child(6){animation-delay:.6s}
+.k{background:#fff;border:1px solid var(--line);border-top:.25cqw solid var(--gold);padding:1.1cqw 1.3cqw;display:flex;flex-direction:column;justify-content:center}
+.n{font-family:"Cormorant Garamond",Georgia,serif;font-size:3cqw;font-weight:700;color:var(--navy);line-height:1}
+.n small{font-size:1.2cqw;color:var(--gold);font-family:Inter,sans-serif;font-weight:600;margin-left:.3cqw}
+.l{font-size:.88cqw;color:var(--mut);margin-top:.45cqw;line-height:1.35}
+.c{background:#fff;border:1px solid var(--line);padding:1.4cqw 1.6cqw}
+.c h3,.ph{font-size:.82cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.8cqw}
+.c p,.c li{font-size:1.05cqw;line-height:1.5}
+.c.nv{background:var(--navy);color:#fff;border:0}
+.g2{grid-template-columns:1fr 1.1fr}.g3{grid-template-columns:1fr 1.25fr 1fr}
+/* bars */
+.br{display:grid;grid-template-columns:8.5cqw 1fr 5.5cqw;align-items:center;gap:.8cqw;font-size:.95cqw;margin:.75cqw 0}
+.br b{text-align:right;color:var(--navy)}
+.tr{height:1.2cqw;background:#e7e2d6}
+.fl{height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--navy2));transition:width 1.3s cubic-bezier(.2,.7,.2,1) .3s}
+.fl.g{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.on .fl{width:var(--w)}
+.vb{display:flex;align-items:flex-end;justify-content:center;gap:4cqw;height:14cqw;margin-top:.8cqw}
+.vc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.9cqw;color:var(--mut);text-align:center}
+.vc b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.9cqw;color:var(--navy);margin-bottom:.3cqw}
+.col{width:7cqw;height:0;background:linear-gradient(180deg,var(--navy2),var(--navy));margin-bottom:.5cqw;transition:height 1.3s cubic-bezier(.2,.7,.2,1) .3s}
+.col.g{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.on .col{height:var(--h)}
+.x{align-self:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:3.4cqw;color:var(--gold);font-weight:700}
+/* cover */
+.cover{background:radial-gradient(circle at 85% 15%,#1f5192 0,transparent 42%),linear-gradient(135deg,#061324,#0a1f3c 60%,#0e2d58)}
+.geo{position:absolute;top:0;bottom:0;right:0;width:36%;background:repeating-linear-gradient(115deg,transparent 0 2.4cqw,rgba(184,151,90,.18) 2.4cqw 2.46cqw);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.cv{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;max-width:64cqw;padding-left:2cqw;border-left:.25cqw solid var(--gold)}
+.cv h1{font-size:8.4cqw;line-height:.95;font-weight:600;margin:1cqw 0 1.2cqw;color:#fff}
+.tag{font-size:2.1cqw;font-style:italic;color:var(--gold2);line-height:1.2}
+.sub{font-size:1.1cqw;color:#b9c6dc;margin-top:1.6cqw;letter-spacing:.04em}
+.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-bottom:1.2cqw;position:relative}
+.cs div{border-left:2px solid var(--gold);padding-left:1cqw}
+.cs b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.6cqw;color:var(--gold2)}
+.cs span{font-size:.85cqw;color:#b9c6dc}
+/* misc */
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw}
+.pc{display:grid;grid-template-rows:1fr 1fr;gap:1.2cqw}
+.st{display:flex;gap:.6cqw;margin-top:1cqw}
+.st span{flex:1;text-align:center;border:1px solid var(--gold);color:var(--gold2);font-size:.9cqw;padding:.6cqw 0;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw}
+.tl div{background:var(--ivory);border:1px solid var(--line);padding:.9cqw;text-align:center}
+.tl b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.9cqw;color:var(--navy)}
+.tl span{font-size:.8cqw;color:var(--mut)}
+.note{background:var(--navy);color:#fff;padding:1.1cqw 1.6cqw;font-size:1.05cqw;line-height:1.5;border-left:.35cqw solid var(--gold)}
+.note b{color:var(--gold2)}
+.rw{display:grid;grid-template-columns:6.5cqw 1fr;gap:.8cqw;padding:.7cqw 0;border-bottom:1px solid var(--line);font-size:1cqw;line-height:1.4}
+.rw:last-child{border:0}.rw b{color:var(--gold);font-size:.8cqw;letter-spacing:.1em;text-transform:uppercase}
+.bx{background:var(--navy);color:#fff;text-align:center;padding:.9cqw;font-size:1cqw;font-weight:600;letter-spacing:.04em}
+.bx.o{background:#fff;color:var(--navy);border:1px solid var(--navy);font-size:.9cqw}
+.ln{width:1px;height:1.3cqw;background:var(--gold);margin:0 auto}
+.hz{position:relative;width:66.6%;height:1.2cqw;margin:0 auto;border:1px solid var(--gold);border-bottom:0}
+.hz::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--gold)}
+.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw}
+.chips{display:flex;flex-wrap:wrap;gap:.5cqw;margin-top:.5cqw}
+.chips span{border:1px solid var(--gold);color:var(--navy);font-size:.85cqw;padding:.4cqw .8cqw;background:#fbf7ee;font-weight:500}
+.lv li{display:grid;grid-template-columns:2.6cqw 1fr;gap:.6cqw;padding:.75cqw 0;border-bottom:1px solid #243a5e;font-size:1cqw;line-height:1.4}
+.lv li:last-child{border:0}.lv li b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.8cqw;color:var(--gold2);line-height:1}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:.9cqw;grid-auto-rows:1fr}
+.q{background:#fff;border:1px solid var(--line);border-left:.3cqw solid var(--c);padding:1cqw 1.2cqw}
+.q h3{color:var(--c);font-size:.85cqw;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.5cqw}
+.q li{font-size:.9cqw;line-height:1.4;padding-left:.9cqw;position:relative;margin-bottom:.35cqw}
+.q li::before{content:"";position:absolute;left:0;top:.5em;width:.3cqw;height:.3cqw;background:var(--c)}
+.cm{background:var(--navy);color:#fff;padding:1.3cqw 1.4cqw;display:flex;flex-direction:column;gap:.9cqw;justify-content:space-between}
+.cm div{display:grid;grid-template-columns:2.4cqw 1fr;gap:.8cqw;font-size:.9cqw;line-height:1.4;align-items:start}
+.cm i{font-style:normal;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5cqw;font-weight:700;color:var(--navy);background:var(--gold2);width:2.4cqw;height:2.4cqw;border-radius:50%;display:grid;place-items:center}
+.cm b{color:var(--gold2);display:block;font-size:.78cqw;letter-spacing:.14em;text-transform:uppercase}
+.esg .c{border-top:.25cqw solid var(--gold)}
+.esg li{padding-left:1cqw;position:relative;margin-bottom:.5cqw;font-size:.98cqw}
+.esg li::before{content:"";position:absolute;left:0;top:.55em;width:.35cqw;height:.35cqw;background:var(--gold)}
+.sd{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw}
+.sd div{display:grid;grid-template-columns:4.4cqw 1fr;background:#fff;border:1px solid var(--line);font-size:.92cqw;line-height:1.35}
+.sd i{font-style:normal;color:#fff;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.6cqw;font-weight:700;display:grid;place-items:center;background:var(--c)}
+.sd p{padding:.8cqw 1cqw}.sd b{display:block;color:var(--navy);font-size:.82cqw;letter-spacing:.1em;text-transform:uppercase}
+.band{background:var(--navy);color:var(--gold2);text-align:center;padding:.9cqw;font-size:1.7cqw;font-style:italic}
+nav{height:64px;display:flex;align-items:center;gap:14px;color:var(--nv);font-size:13px}
+nav button{background:none;border:1px solid var(--nv);color:var(--nv);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+nav button:hover{color:var(--gold);border-color:var(--gold)}
+#dots{display:flex;gap:7px}#dots button{width:9px;height:9px;padding:0;border:0;background:var(--nv);opacity:.45}
+#dots button.on{background:var(--gold);opacity:1}
+</style>
+</head>
+<body>
+<div class="stage">
+<div id="pg"></div>
+
+<!-- 1 COVER -->
+<section class="s d cover on">
+<div class="geo"></div>
+<div class="cv">
+<p class="kick">Investor Presentation · Octubre 2026</p>
+<h1 class="ser">Grupo Origen</h1>
+<p class="tag ser">“Disciplina de capital institucional, cara de veterinario de barrio”</p>
+<p class="sub">Search Fund · Adquisición y profesionalización de clínicas veterinarias independientes · Madrid</p>
+</div>
+<div class="cs">
+<div><b>€3.07B</b><span>Mercado veterinario en España, FY25</span></div>
+<div><b>&gt;90%</b><span>Clínicas en manos de independientes</span></div>
+<div><b>5.3M</b><span>Jubilaciones previstas en la próxima década</span></div>
+</div>
+<footer><span>Jano Guisado Abad · Socio fundador</span><span>Strictly Private &amp; Confidential</span></footer>
+</section>
+
+<!-- 2 OPORTUNIDAD -->
+<section class="s">
+<p class="kick">01 · La oportunidad</p>
+<h2>Un problema estructural, convertido en oportunidad de inversión</h2>
+<div class="body g2">
+<div class="kg">
+<div class="k rv"><div class="n">5.3M</div><div class="l">Jubilaciones en España en la próxima década</div></div>
+<div class="k rv"><div class="n">~85%</div><div class="l">de las PYMES sin plan de sucesión formal</div></div>
+<div class="k rv"><div class="n">7,032</div><div class="l">Clínicas veterinarias en funcionamiento</div></div>
+<div class="k rv"><div class="n">&lt;10%</div><div class="l">Integradas en grupos o fondos de Private Equity</div></div>
+</div>
+<div class="pc">
+<div class="c rv"><h3>El problema</h3><p>Veterinarios fundadores de 55–65 años, con 20–30 años al frente de la clínica, agotados por la carga administrativa y sin relevo en la familia o la plantilla. Clínicas rentables y con clientela fiel afrontan un cierre no deseado.</p></div>
+<div class="c nv rv"><h3>Nuestra solución</h3><p>Un Search Fund que adquiere, profesionaliza y escala clínicas de barrio: centraliza tecnología, compras y finanzas, y mantiene marca local, equipo y vínculo con el cliente.</p>
+<div class="st"><span>Adquirir</span><span>Profesionalizar</span><span>Escalar</span></div></div>
+</div>
+</div>
+<footer><span>Grupo Origen S.L. · Strictly Private &amp; Confidential</span><b>02</b></footer>
+</section>
+
+<!-- 3 MERCADO -->
+<section class="s">
+<p class="kick">02 · Mercado</p>
+<h2>Un sector en crecimiento estructural</h2>
+<div class="body" style="grid-template-rows:auto 1fr">
+<div class="k4">
+<div class="k rv"><div class="n">€3.07B<small>+7.4%</small></div><div class="l">Facturación veterinaria FY25 vs FY24</div></div>
+<div class="k rv"><div class="n">+41.9%</div><div class="l">Crecimiento acumulado desde 2021</div></div>
+<div class="k rv"><div class="n">€33.5B</div><div class="l">Moviliza la sanidad animal (2.29% del PIB)</div></div>
+<div class="k rv"><div class="n">€5.77B</div><div class="l">Gasto directo anual en mascotas</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1.4cqw;min-height:0">
+<div class="c"><h3>Facturación media por clínica</h3>
+<div class="vb">
+<div class="vc"><b>€436K</b><div class="col" style="--h:40%"></div>Independiente</div>
+<div class="x">2.5×</div>
+<div class="vc"><b>€1.09M</b><div class="col g" style="--h:100%"></div>Integrada en grupo</div>
+</div></div>
+<div class="c"><h3>El ecosistema</h3>
+<div class="tl">
+<div><b>9M+</b><span>perros</span></div><div><b>~6M</b><span>gatos</span></div><div><b>49%</b><span>hogares con mascota</span></div>
+<div><b>7,032</b><span>clínicas</span></div><div><b>46,900</b><span>empleos directos</span></div><div><b>+8%</b><span>gasto interanual</span></div>
+</div></div>
+</div>
+</div>
+<footer><span>Grupo Origen S.L. · Strictly Private &amp; Confidential</span><b>03</b></footer>
+</section>
+
+<!-- 4 CONSOLIDACION -->
+<section class="s">
+<p class="kick">03 · Consolidación y competencia</p>
+<h2>España: la gran brecha de consolidación pendiente en Europa</h2>
+<div class="body" style="grid-template-rows:1fr auto">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw">
+<div class="c"><h3>% de clínicas en grupos corporativos</h3>
+<div class="br"><span>Reino Unido</span><div class="tr"><div class="fl" style="--w:55%"></div></div><b>&gt;55%</b></div>
+<div class="br"><span>Suecia</span><div class="tr"><div class="fl" style="--w:35%"></div></div><b>35%</b></div>
+<div class="br"><span>España</span><div class="tr"><div class="fl g" style="--w:7%"></div></div><b>&lt;10%</b></div>
+<p style="color:var(--mut);margin-top:1.2cqw">En España, los grupos suponen entre el 5.8% y el 7.0% de los centros, pero capturan entre el 12.4% y el 14% de la facturación del sector. Ventana de concentración: 15–20 años.</p></div>
+<div class="c"><h3>Principales consolidadores (nº de centros)</h3>
+<div class="br"><span>VetPartners</span><div class="tr"><div class="fl" style="--w:100%"></div></div><b>114</b></div>
+<div class="br"><span>IVC Evidensia</span><div class="tr"><div class="fl" style="--w:93%"></div></div><b>106</b></div>
+<div class="br"><span>UNAVETS</span><div class="tr"><div class="fl" style="--w:60%"></div></div><b>69</b></div>
+<div class="br"><span>AniCura</span><div class="tr"><div class="fl" style="--w:56%"></div></div><b>64</b></div>
+<div class="br"><span>MiVet</span><div class="tr"><div class="fl" style="--w:40%"></div></div><b>46</b></div>
+<div class="br"><span>Kivet</span><div class="tr"><div class="fl" style="--w:35%"></div></div><b>40</b></div>
+<div class="br"><span>Canitas</span><div class="tr"><div class="fl" style="--w:25%"></div></div><b>28</b></div></div>
+</div>
+<div class="note"><b>Nuestra diferenciación:</b> los consolidadores priorizan grandes hospitales e imponen cambio de marca y procesos rígidos. Grupo Origen compra la clínica generalista de barrio y preserva marca local y autonomía médica.</div>
+</div>
+<footer><span>Grupo Origen S.L. · Strictly Private &amp; Confidential</span><b>04</b></footer>
+</section>
+
+<!-- 5 ESTRATEGIA -->
+<section class="s">
+<p class="kick">04 · Estrategia de inversión</p>
+<h2>Qué compramos, cómo lo estructuramos y cómo creamos valor</h2>
+<div class="body g3">
+<div class="c rv"><h3>Clínica objetivo</h3>
+<div class="rw"><b>Ventas</b><span>€250–500K (o €600K–2M con dirección delegada)</span></div>
+<div class="rw"><b>EBITDA</b><span>Margen del 15–20%</span></div>
+<div class="rw"><b>Equipo</b><span>4–8 empleados, mínimo 2–3 veterinarios</span></div>
+<div class="rw"><b>Activos</b><span>Consulta, quirófano y diagnóstico por imagen básico</span></div>
+<div class="rw"><b>Vendedor</b><span>Fundador/a de 55–65 años que busca liquidez y continuidad</span></div></div>
+<div class="c rv"><h3>Estructura jurídica y financiación</h3>
+<div class="bx">GRUPO ORIGEN S.L. · HOLDING</div>
+<div class="ln"></div><div class="hz"></div>
+<div class="sp"><div class="bx o">SPV 100%<br>Clínica A</div><div class="bx o">SPV 100%<br>Clínica B</div><div class="bx o">SPV 100%<br>Clínica C</div></div>
+<p class="ph" style="margin-top:1.1cqw">Ingeniería financiera adaptativa</p>
+<div class="chips"><span>Deuda bancaria</span><span>ENISA hasta €1.5M sin aval</span><span>Vendor note</span><span>Pagos diferidos</span><span>Earn-out</span><span>Equity rollover</span></div></div>
+<div class="c nv rv"><h3>Palancas de valor</h3>
+<ul class="lv">
+<li><b>01</b><span>Back-office centralizado: facturación, contabilidad, nóminas y tecnología</span></li>
+<li><b>02</b><span>Compras centralizadas con mejores condiciones de proveedor</span></li>
+<li><b>03</b><span>Planes de salud por suscripción: ingresos recurrentes</span></li>
+<li><b>04</b><span>Clúster de 3–5 clínicas en Madrid para diluir costes fijos</span></li>
+</ul></div>
+</div>
+<footer><span>Grupo Origen S.L. · Strictly Private &amp; Confidential</span><b>05</b></footer>
+</section>
+
+<!-- 6 DAFO + CAME -->
+<section class="s">
+<p class="kick">05 · Análisis estratégico</p>
+<h2>DAFO y estrategia CAME</h2>
+<div class="body" style="grid-template-columns:1.9fr 1fr">
+<div class="sw">
+<div class="q rv" style="--c:#2f7a5b"><h3>Fortalezas</h3><ul><li>Propuesta atractiva para el vendedor: marca de barrio y 100% de la plantilla</li><li>Holding + SPV al 100%: aislamiento de riesgos</li><li>Back-office centralizado y financiación flexible</li></ul></div>
+<div class="q rv" style="--c:#b7791f"><h3>Debilidades</h3><ul><li>Sin track record inicial</li><li>Dependencia del fundador vendedor (12–24 meses)</li><li>Deseconomías de escala hasta 3–5 clínicas</li><li>Sensibilidad al apalancamiento</li></ul></div>
+<div class="q rv" style="--c:#2a64a8"><h3>Oportunidades</h3><ul><li>Más del 90% del mercado aún es independiente</li><li>5.3M de jubilaciones sin plan de sucesión</li><li>Gasto en mascotas al alza (+8% interanual)</li><li>Planes de salud recurrentes</li></ul></div>
+<div class="q rv" style="--c:#a23b3b"><h3>Amenazas</h3><ul><li>Más compradores: múltiplos al alza</li><li>Convenio +4% anual (2026–2028) e inflación de suministros</li><li>Burnout: 7 de cada 10 veterinarios; 20–45% contempla dejar la profesión</li></ul></div>
+</div>
+<div class="cm rv">
+<div><i>C</i><span><b>Corregir</b>Earn-out y equity rollover; línea ENISA sin garantías personales</span></div>
+<div><i>A</i><span><b>Afrontar</b>Negociación off-market bilateral; flexibilidad horaria y menos guardias</span></div>
+<div><i>M</i><span><b>Mantener</b>Marca y autonomía de cada clínica; compras y gestión centralizadas</span></div>
+<div><i>E</i><span><b>Explotar</b>Clúster en Madrid; captar el flujo de jubilaciones como solución ética</span></div>
+</div>
+</div>
+<footer><span>Grupo Origen S.L. · Strictly Private &amp; Confidential</span><b>06</b></footer>
+</section>
+
+<!-- 7 ESG -->
+<section class="s">
+<p class="kick">06 · Sostenibilidad</p>
+<h2>Sostenibilidad como pilar estructural del modelo</h2>
+<div class="body esg" style="grid-template-rows:1fr auto auto">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw">
+<div class="c rv"><h3>Ambiental</h3><ul><li>Gestión rigurosa de residuos sanitarios y biológicos</li><li>Digitalización total: ERP/CRM, sin papel ni tóner</li><li>Radiodiagnóstico de bajo consumo y LED</li><li>Economía circular: instrumental re-esterilizable (9R)</li></ul></div>
+<div class="c rv"><h3>Social</h3><ul><li>Compromiso contractual de mantener el 100% del empleo</li><li>Equidad salarial según el III Convenio Colectivo Veterinario</li><li>Menos guardias y prevención del burnout</li><li>Medicina preventiva de proximidad para el barrio</li></ul></div>
+<div class="c rv"><h3>Gobernanza</h3><ul><li>Holding + SPVs: transparencia y aislamiento de riesgos</li><li>Cumplimiento de la Ley de Sociedades Profesionales</li><li>Código ético con proveedores</li><li>Cero greenwashing: métricas verificables y auditables</li></ul></div>
+</div>
+<div class="sd">
+<div style="--c:#4c9f38"><i>3</i><p><b>Salud y bienestar</b>Enfoque One Health: salud animal y humana</p></div>
+<div style="--c:#a21942"><i>8</i><p><b>Trabajo decente</b>Empleo técnico estable y cualificado</p></div>
+<div style="--c:#bf8b2e"><i>12</i><p><b>Consumo responsable</b>Stock predictivo: cero caducidades</p></div>
+</div>
+<div class="band ser">Vanguardia y tradición. Eficiencia e identidad.</div>
+</div>
+<footer><span>Grupo Origen S.L. · Strictly Private &amp; Confidential</span><b>07</b></footer>
+</section>
+</div>
+
+<nav>
+<button id="pv" aria-label="Anterior">‹</button>
+<div id="dots"></div>
+<button id="nx" aria-label="Siguiente">›</button>
+<span id="cnt"></span>
+</nav>
+
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.s')),pg=document.getElementById('pg'),dots=document.getElementById('dots'),cnt=document.getElementById('cnt'),i=0;
+S.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Diapositiva '+(k+1));b.onclick=function(){go(k)};dots.appendChild(b)});
+function go(n){
+i=Math.max(0,Math.min(S.length-1,n));
+S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
+pg.style.width=((i+1)/S.length*100)+'%';
+cnt.textContent=(i+1)+' / '+S.length;
+}
+document.getElementById('pv').onclick=function(){go(i-1)};
+document.getElementById('nx').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){
+if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
+else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}
+else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+});
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null},{passive:true});
+go(0);
+})();
+</script>
+</body>
+</html>
